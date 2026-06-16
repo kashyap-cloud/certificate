@@ -1,0 +1,572 @@
+/* ═══════════════════════════════════════════════════════════
+   MantraCare – Multi-Service Pathway Certificate  |  style.css
+   ═══════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* MantraCare brand */
+  --mc-dark:  #1E2C6E;
+  --mc-mid:   #2A5298;
+  --mc-sky:   #41B8E4;
+
+  /* Gold tones for cert */
+  --gold-deep:  #B8860B;
+  --gold-mid:   #D4A017;
+  --gold-light: #F5D97A;
+  --gold-pale:  #FBF0C4;
+
+  /* Neutrals */
+  --cream:     #FDFAF3;
+  --white:     #FFFFFF;
+  --text-dark: #1A1A2E;
+  --text-mid:  #3D3D5C;
+
+  /* Service-specific (overridden per service via JS) */
+  --svc-primary:   #2A5298;
+  --svc-secondary: #41B8E4;
+  --svc-dark:      #1E2C6E;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: #f5f7fb;
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════
+   LANDING SCREEN
+   ══════════════════════════════════════════════════════════ */
+.landing-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #eef4ff 0%, #f8fbff 50%, #e8f5fb 100%);
+}
+
+/* orbs */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.18;
+  pointer-events: none;
+}
+.orb1 { width: 500px; height: 500px; background: var(--svc-secondary); top: -120px; left: -100px; }
+.orb2 { width: 400px; height: 400px; background: var(--svc-primary);   bottom: -80px; right: -80px; }
+.orb3 { width: 300px; height: 300px; background: var(--gold-mid);       top: 40%; left: 50%; transform: translate(-50%,-50%); opacity: 0.10; }
+
+/* back link */
+.back-home-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--svc-primary);
+  text-decoration: none;
+  margin-bottom: 20px;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+.back-home-link:hover { opacity: 1; }
+
+/* landing card */
+.landing-card {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border: 1px solid rgba(30,44,110,0.08);
+  border-top: 4px solid var(--svc-primary);
+  border-radius: 28px;
+  padding: 40px 56px 48px;
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 12px 60px rgba(30,44,110,0.10), 0 2px 8px rgba(30,44,110,0.06);
+  animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.landing-logo { margin-bottom: 24px; }
+.landing-logo img { height: 46px; object-fit: contain; }
+
+.landing-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--svc-dark), var(--svc-primary));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 100px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.landing-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--svc-dark) 0%, var(--svc-primary) 60%, var(--svc-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 14px;
+}
+
+.landing-sub {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #5a6a8a;
+  margin-bottom: 32px;
+}
+.landing-sub strong { color: var(--svc-primary); font-weight: 600; }
+
+/* input */
+.input-group { display: flex; flex-direction: column; gap: 14px; }
+
+.name-input {
+  width: 100%;
+  padding: 15px 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--text-dark);
+  background: #f9f9fc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.name-input::placeholder { color: #aaa; }
+.name-input:focus {
+  border-color: var(--svc-primary);
+  box-shadow: 0 0 0 4px rgba(42,82,152,0.12);
+  background: #fff;
+}
+
+.generate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 28px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, var(--svc-dark), var(--svc-primary));
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+}
+.generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+}
+.generate-btn:active { transform: translateY(0); }
+
+.name-error {
+  color: #e53e3e;
+  font-size: 13px;
+  margin-top: 4px;
+  animation: shake 0.3s ease;
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+/* ══════════════════════════════════════════════════════════
+   CERTIFICATE VIEW
+   ══════════════════════════════════════════════════════════ */
+.cert-view {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0D1B4B 0%, #1a2d6e 50%, #0D1B4B 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px 60px;
+  position: relative;
+}
+
+/* ── MantraCare Stamp ─────────────────────────────────── */
+.mc-stamp-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.mc-stamp {
+  width: 82px; height: 82px;
+  border-radius: 50%;
+  border: 2.5px solid var(--mc-mid);
+  outline: 2px dashed var(--mc-sky);
+  outline-offset: 3px;
+  background: linear-gradient(135deg, #eef6ff, #d6ecfa);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 2px 12px rgba(41,82,152,0.18);
+  overflow: hidden;
+}
+.mc-stamp img { width: 68%; object-fit: contain; margin-bottom: 1px; }
+.mc-stamp-text {
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--mc-dark);
+}
+
+#confetti-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* action bar */
+.action-bar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 32px;
+  z-index: 10;
+  animation: fadeDown 0.5s ease both;
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.action-btn.secondary {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.action-btn.secondary:hover { background: rgba(255,255,255,0.18); }
+
+.action-btn.primary {
+  background: linear-gradient(135deg, var(--gold-deep), var(--gold-mid));
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(180,130,10,0.45);
+}
+.action-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(180,130,10,0.6); }
+.action-btn.primary:active { transform: translateY(0); }
+
+.cert-animate-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: certReveal 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+}
+
+/* ── THE CERTIFICATE ───────────────────────────────────── */
+.certificate {
+  position: relative;
+  width: 960px;
+  max-width: 100%;
+  background: var(--cream);
+  border-radius: 6px;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+@keyframes certReveal {
+  from { opacity: 0; transform: scale(0.92) translateY(24px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* corner flourishes */
+.corner {
+  position: absolute;
+  width: 90px; height: 90px;
+  z-index: 2;
+  opacity: 0.65;
+}
+.corner-tl { top: 0;    left: 0; }
+.corner-tr { top: 0;    right: 0;  transform: scaleX(-1); }
+.corner-bl { bottom: 0; left: 0;   transform: scaleY(-1); }
+.corner-br { bottom: 0; right: 0;  transform: scale(-1); }
+
+/* inner gold frame */
+.cert-frame {
+  margin: 28px;
+  border: 2.5px solid var(--gold-mid);
+  border-radius: 4px;
+  padding: 0 60px 36px;
+  background: var(--cream);
+  position: relative;
+}
+
+/* service colour band — replaces old top gold band */
+.cert-svc-band {
+  height: 7px;
+  width: 100%;
+  margin-bottom: 32px;
+  border-radius: 2px 2px 0 0;
+}
+
+/* ── Certificate Header ──────────────────── */
+.cert-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.cert-logo { height: 52px; object-fit: contain; margin-bottom: 14px; }
+.cert-header-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+  margin-bottom: 10px;
+}
+.cert-service-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* ── Title block ─────────────────────────── */
+.cert-title-block { text-align: center; margin-bottom: 24px; }
+.cert-presents { font-size: 13px; font-style: italic; color: var(--text-mid); margin-bottom: 6px; }
+.cert-main-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--mc-dark);
+  line-height: 1.1;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+.cert-title-ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; color: var(--gold-mid);
+}
+.ornament-line {
+  display: block; width: 100px; height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid));
+}
+.cert-title-ornament .ornament-line:last-child {
+  background: linear-gradient(90deg, var(--gold-mid), transparent);
+}
+.ornament-diamond { font-size: 14px; }
+
+/* ── Recipient ───────────────────────────── */
+.cert-recipient-block { text-align: center; margin-bottom: 22px; }
+.cert-awarded-to { font-size: 13px; font-style: italic; color: var(--text-mid); margin-bottom: 6px; }
+.cert-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--mc-dark);
+  line-height: 1.1;
+  border-bottom: 2px solid var(--gold-mid);
+  display: inline-block;
+  padding: 0 20px 4px;
+  min-width: 280px;
+}
+
+/* ── Pathway ─────────────────────────────── */
+.cert-pathway-block { text-align: center; margin-bottom: 22px; }
+.cert-pathway-label { font-size: 13px; font-style: italic; color: var(--text-mid); margin-bottom: 6px; }
+.cert-pathway-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--svc-primary);
+  margin-bottom: 4px;
+}
+.cert-pathway-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* ── Motivation ──────────────────────────── */
+.cert-motivation {
+  background: linear-gradient(135deg, rgba(30,44,110,0.05), rgba(65,184,228,0.05));
+  border-left: 3px solid var(--svc-secondary);
+  border-right: 3px solid var(--svc-secondary);
+  border-radius: 6px;
+  padding: 16px 32px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+.cert-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-mid);
+  line-height: 1.75;
+}
+
+/* ── Footer ──────────────────────────────── */
+.cert-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 24px;
+}
+.cert-footer-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: center;
+  min-width: 200px;
+}
+.cert-footer-col--stamp { align-items: center; }
+
+.cert-sig-line {
+  height: 1.5px;
+  background: var(--text-dark);
+  margin-bottom: 6px;
+  width: 100%;
+}
+.cert-sig-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  margin-bottom: 3px;
+}
+.cert-sig-value { font-size: 13px; font-weight: 500; color: var(--text-dark); }
+
+/* ── Bottom tagline ──────────────────────── */
+.cert-tagline {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--text-mid);
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(180,130,10,0.3);
+  padding-top: 14px;
+}
+
+/* ── Responsive ─────────────────────────── */
+@media (max-width: 860px) {
+  .service-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+@media (max-width: 600px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .home-title   { font-size: 28px; }
+  .landing-card { padding: 32px 24px 36px; }
+  .landing-title { font-size: 32px; }
+  .certificate  { width: 100%; }
+  .cert-frame   { margin: 14px; padding: 0 18px 24px; }
+  .cert-main-title { font-size: 28px; }
+  .cert-name    { font-size: 38px; }
+  .cert-footer  { flex-direction: column; align-items: center; gap: 18px; }
+  .cert-footer-col { min-width: 0; width: 200px; }
+  .action-bar   { flex-wrap: wrap; justify-content: center; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   PRINT STYLESHEET
+   ══════════════════════════════════════════════════════════ */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  body, html {
+    background: #FDFAF3 !important;
+    color: #1A1A2E !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .landing-screen,
+  .action-bar,
+  #confetti-canvas {
+    display: none !important;
+  }
+
+  .cert-view {
+    background: #FDFAF3 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+  }
+
+  .cert-animate-wrap {
+    animation: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .certificate {
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    background: #FDFAF3 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .cert-frame {
+    margin: 20px !important;
+    padding: 20px 40px !important;
+    background: #FDFAF3 !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .cert-svc-band {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

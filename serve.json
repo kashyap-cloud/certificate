@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/ocd",     "destination": "/index.html" },
+    { "source": "/therapy", "destination": "/index.html" },
+    { "source": "/lgbtq",   "destination": "/index.html" },
+    { "source": "/coach",   "destination": "/index.html" }
+  ]
+}
